@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center mt-4">
+
+  <div class="card admin-profile-card">
+
+    <!-- Profile Image (INSIDE CARD) -->
+    <div class="profile-img-wrapper">
+      {% if admin.profile_image %}
+        <img
+          src="{{ url_for('static', filename='uploads/admin_profiles/' + admin.profile_image) }}"
+          alt="Profile Image">
+      {% else %}
+        <div class="no-img">No Image</div>
+      {% endif %}
+    </div>
+
+    <h4 class="text-center mb-1 fw-bold text-success">
+      Admin Profile
+    </h4>
+
+    <!-- Profile Form -->
+    <form method="POST" action="/admin/profile" enctype="multipart/form-data">
+
+      <div class="mb-1">
+        <label class="form-label fw-semibold">Name</label>
+        <input type="text" name="name" value="{{ admin.name }}" class="form-control" required>
+      </div>
+
+      <div class="mb-1">
+        <label class="form-label fw-semibold">Email</label>
+        <input type="email" name="email" value="{{ admin.email }}" class="form-control" required>
+      </div>
+
+      <div class="mb-1">
+        <label class="form-label fw-semibold">
+          New Password <small class="text-muted">(optional)</small>
+        </label>
+        <input type="password" name="password" class="form-control">
+      </div>
+
+      <div class="mb-1">
+        <label class="form-label fw-semibold">
+          Profile Image <small class="text-muted">(optional)</small>
+        </label>
+        <input type="file" name="profile_image" accept="image/*" class="form-control">
+      </div>
+
+      <div class="button-group">
+        <a href="/admin-dashboard" class="btn btn-success">
+          ← Back
+        </a>
+
+        <button type="submit" class="btn btn-success">
+          Update
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<style>
+/* Card */
+.admin-profile-card {
+  width: 70%;
+  max-width: 390px;
+  min-height: 40px;
+  border-radius: 16px;
+
+  margin-top: -140px;
+  padding: 30px 20px;
+
+  position: relative;
+
+  /* 🔵 Light Blue Inside */
+  background-color: #e6f2ff;
+
+  /* 🌟 Soft Professional Shadow */
+  box-shadow: 0 15px 35px rgba(0, 76, 255, 0.35);
+
+  border: none;
+}
+
+/* Profile Image Wrapper */
+.profile-img-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Image / Placeholder */
+.profile-img-wrapper img,
+.no-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f3f4f6;
+  border: 4px solid #198754;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* Button alignment */
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+</style>
+
+{% endblock %}

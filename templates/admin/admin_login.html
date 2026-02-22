@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-start" style="margin-top: -40px;">
+
+  <div class="col-md-4">
+    <div class="card" style="background-color: lightblue;
+                border-radius: 15px;
+                box-shadow: 0 15px 35px rgba(0, 76, 255, 0.35);">
+      <div class="card-body p-4">
+
+        <h4 class="text-center mb-3 fw-bold">Admin Login</h4>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} text-center mb-2">
+          {{ message }}
+        </div>
+        {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+
+          <div class="d-grid mt-2">
+            <button class="btn btn-danger btn-sm login-btn">Login</button>
+          </div>
+
+        </form>
+
+        <!-- ✅ NEW LINKS SECTION -->
+        <div class="text-center mt-3">
+
+          <a href="/admin-forgot-password" class="d-block mb-2 text-decoration-none">
+            Forgot Password?
+          </a>
+
+          <span>Don't have an account?</span>
+          <a href="/admin-signup" class="fw-bold text-decoration-none">
+            Create Account
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

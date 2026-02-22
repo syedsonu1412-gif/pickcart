@@ -1,0 +1,60 @@
+ {% extends "base1.html" %}
+{% block title %}User Login{% endblock %}
+
+{% block content %}
+<div class="card center-box">
+    <h2>User Login</h2>
+
+    <form method="POST" action="/user-login">
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit" class="btn ">Login</button>
+    </form>
+
+    <div class="login-links">
+        <a href="/forgot-password">Forgot Password?</a>
+        <span>|</span>
+        <a href="/user-register">Create Account</a>
+    </div>
+</div>
+
+<style>
+.center-box {
+    width: 298px;
+    margin: 60px auto;
+    padding: 30px;
+    background-color: #e6f4ff;
+    border-radius: 15px;
+    box-shadow: 0 20px 25px rgba(0, 76, 255, 0.35);
+}
+
+.center-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.center-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.center-box .btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.login-links {
+    text-align: center;
+    margin-top: 15px;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Verify OTP{% endblock %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center" 
+     style="margin-top: -40px;">
+
+    <div class="col-md-4">
+
+        <div class="card"
+             style="background-color: #e6f2ff;
+                    border-radius: 15px;
+                    box-shadow: 0 15px 35px rgba(0, 123, 255, 0.35);">
+
+            <div class="card-body p-4">
+
+                <h3 class="text-center mb-4">Verify OTP</h3>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                  {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                  {% endfor %}
+                {% endwith %}
+
+                <form method="POST" action="/verify-otp">
+
+                    <div class="mb-4">
+                        <label class="form-label">Enter OTP</label>
+                        <input type="text" name="otp" class="form-control" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Create Password</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+
+                    <div class="d-grid">
+                        <button class="btn btn-primary py-2">
+                            Verify & Register
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base1.html" %}
+{% block title %}User Register{% endblock %}
+
+{% block content %}
+
+<div class="card center-box">
+    <h2>User Registration</h2>
+
+    <form method="POST" action="/user-register">
+
+        <label>Name</label>
+        <input type="text" name="name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit" class="btn">Register</button>
+    </form>
+
+    <br>
+    <center><a href="/user-login">Already have account? Login</a></center>
+</div>
+<style>
+.center-box {
+    width: 390px;
+    margin: 40px auto;
+    padding: 10px;
+    background-color: #e6f4ff;   /* Light blue inside card */
+    border-radius: 15px;          /* Curved edges */
+    box-shadow: 0 20px 25px rgba(0, 76, 255, 0.35);  /* Shadow around card */
+}
+
+.center-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.center-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.center-box .btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.login-links {
+    text-align: center;
+    margin-top: 15px;
+}
+</style>
+
+{% endblock %}

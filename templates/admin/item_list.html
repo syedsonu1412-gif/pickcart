@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}All Products{% endblock %}
+
+{% block content %}
+<div class="card"
+     style="margin-top: -100px;
+            background-color: #e6f2ff;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 123, 255, 0.35);">
+
+    <div class="card-body">
+
+        <h3 class="mb-4 text-center">📦 Product List</h3>
+
+        {% if products %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th width="220">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in products %}
+                    <tr>
+                        <td>{{ p.product_id }}</td>
+                        <td>
+                            <img src="{{ url_for('static', filename='uploads/product_images/' + p.image) }}"
+                                 width="60" height="60" class="rounded">
+                        </td>
+                        <td>{{ p.name }}</td>
+                        <td>{{ p.category }}</td>
+                        <td>₹ {{ p.price }}</td>
+                        <td>
+                            <a href="{{ url_for('view_item', item_id=p.product_id) }}"
+                               class="btn btn-info btn-sm">View</a>
+
+                            <!-- ✅ FIXED HERE -->
+                            <a href="{{ url_for('update_item', item_id=p.product_id) }}"
+                               class="btn btn-warning btn-sm">Update</a>
+
+                            <a href="{{ url_for('delete_item', item_id=p.product_id) }}"
+                               class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="text-center text-muted">No products available.</p>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

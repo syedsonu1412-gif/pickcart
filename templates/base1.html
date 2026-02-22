@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SmartCart{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: beige;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: darkgreen;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            width: 100%;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        /* NAV LINKS (DESKTOP) */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #e5e7eb;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* Profile */
+        .profile-circle {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            min-height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            flex-shrink: 0;
+            border: 2px solid white;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+
+        .profile-circle:hover {
+            transform: scale(1.08);
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 76, 255, 0.35);
+            max-width: 450px;
+            width: 100%;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 10px 22px;
+            background: #047857;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #065f46;
+        }
+
+        /* Logout */
+        .logout-btn {
+            background: white;
+            color: red !important;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            flex: 1;
+            padding: 40px 20px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: darkgreen;
+            color: #e5e7eb;
+            text-align: center;
+            padding: 15px 10px;
+            font-size: 13px;
+        }
+
+
+        /* ===== HAMBURGER ===== */
+        .hamburger {
+            font-size: 26px;
+            color: white;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 768px) {
+
+            .hamburger {
+                display: block;
+            }
+
+            /* hide menu by default */
+            .nav-links {
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: darkgreen;
+                flex-direction: column;
+                align-items: center;
+                display: none;
+                padding: 20px 0;
+            }
+
+            /* show menu */
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 12px 0;
+                width: 100%;
+                text-align: center;
+                font-size: 18px;
+            }
+
+            .profile-circle {
+                margin: 15px 0;
+            }
+        }
+
+        .container {
+            flex: 1;
+            padding: 40px 20px;
+        }
+
+        .footer {
+            background: darkgreen;
+            color: #e5e7eb;
+            text-align: center;
+            padding: 15px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="logo">🛒 SMARRTCart</div>
+
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+        <div class="nav-links" id="mobileMenu">
+            {% if request.path == '/user-login' or request.path == '/user-register' %}
+            <a href="/user-login">Login</a>
+            <a href="/user-register">Register</a>
+
+            {% elif session.get('user_id') %}
+            <a href="/user/products">Products</a>
+            <a href="/user/cart">My Cart</a>
+            <a href="/user/my-orders">My Orders</a>
+            <a href="/user/profile">
+                <img src="{{ url_for('static', filename='uploads/user_profiles/' + session.get('user_profile_image', 'default.png')) }}"
+                    class="profile-circle">
+            </a>
+            <a href="/user-logout">Logout</a>
+
+            {% else %}
+            <a href="/user-login">Login</a>
+            <a href="/user-register">Register</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <div class="footer">
+        © 2026 SMARRTCart · DESIGNED BY SONUSYED. All Rights Reserved
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("mobileMenu").classList.toggle("active");
+        }
+    </script>
+
+</body>
+
+</html>

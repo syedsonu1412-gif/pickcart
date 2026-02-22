@@ -1,0 +1,101 @@
+{% extends "base1.html" %}
+{% block title %}Payment{% endblock %}
+
+{% block content %}
+<div class="container d-flex justify-content-center mt-5">
+
+  <div class="card payment-card">
+    <h3 class="text-center mb-3" style="margin-top:40px;">Complete Your Payment</h3>
+
+    <p class="text-center"><strong>Total Amount:</strong> ₹{{ amount }}</p>
+    <button id="rzp-button" class="btn pay-btn" style="margin-top:40px;">
+      Pay Now
+    </button>
+
+  </div>
+</div>
+
+<style>
+  .payment-card {
+    width: 90%;
+    max-width: 400px;
+    padding: 40px 30px;
+    border-radius: 16px;
+    background-color: #f0f8ff;
+    box-shadow: 0 15px 35px rgba(0, 76, 255, 0.25);
+    margin: 40px auto;
+    text-align: center;
+    min-height: 300px;
+  }
+
+  .pay-btn {
+    background-color: #0d6efd;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .pay-btn:hover {
+    background-color: #146c43;
+  }
+
+  .container {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+</style>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  var options = {
+    key: "{{ key_id }}",
+    amount: "{{ amount * 100 }}", // in paise
+    currency: "INR",
+    name: "SmartCart",
+    description: "Order Payment",
+    order_id: "{{ order_id }}",
+    handler: function (response) {
+      // Create form and POST payment details to /verify-payment
+      var form = document.createElement("form");
+      form.method = "POST";
+      form.action = "/verify-payment";
+
+      var fields = {
+        razorpay_payment_id: response.razorpay_payment_id,
+        razorpay_order_id: response.razorpay_order_id,
+        razorpay_signature: response.razorpay_signature
+      };
+
+      for (var name in fields) {
+        var input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.value = fields[name];
+        form.appendChild(input);
+      }
+
+      document.body.appendChild(form);
+      form.submit();
+    },
+    prefill: {
+      name: "{{ session.get('user_name', '') }}",
+      email: "{{ session.get('user_email', '') }}"
+    },
+    theme: {
+      color: "#3399cc"
+    }
+  };
+
+  var rzp = new Razorpay(options);
+  document.getElementById('rzp-button').onclick = function (e) {
+    rzp.open();
+    e.preventDefault();
+  }
+</script>
+{% endblock %}

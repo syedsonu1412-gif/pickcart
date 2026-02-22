@@ -1,0 +1,151 @@
+{% extends "base1.html" %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+
+      <div class="card user-profile-card">
+
+        <!-- Profile Image -->
+        <div class="profile-img-wrapper">
+          {% set image_name = user.get('profile_image', 'default.png') %}
+          <img src="{{ url_for('static', filename='uploads/user_profiles/' + image_name) }}?v={{ image_name }}"
+               alt="Profile Image" id="profile-img">
+        </div>
+
+        <h4 class="profile-title">My Profile</h4>
+
+        <form method="POST" action="/user/profile" enctype="multipart/form-data">
+
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" value="{{ user.name }}" required>
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" value="{{ user.email }}" required>
+          </div>
+
+          <div class="form-group">
+            <label>New Password <small>(optional)</small></label>
+            <input type="password" name="password">
+          </div>
+
+          <div class="form-group">
+            <label>Profile Image <small>(optional)</small></label>
+            <input type="file" name="profile_image" accept="image/*" onchange="previewImage(event)">
+          </div>
+
+          <div class="button-group">
+            <a href="/user/products" class="btn-custom">← Back</a>
+            <button type="submit" class="btn-custom">Update</button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+
+body {
+  background: #e6d2b5;
+}
+
+/* Card */
+.user-profile-card {
+  padding: 20px 22px;   /* reduced height */
+  border-radius: 20px;
+  background: #cfd8e3;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+/* Title */
+.profile-title {
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* Profile Image */
+.profile-img-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.profile-img-wrapper img {
+  width: 110px;   /* reduced */
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #157347;
+}
+
+/* Form */
+.form-group {
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 3px;
+  display: block;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 7px;
+  border-radius: 7px;
+  border: 2px solid #198754;
+  outline: none;
+}
+
+/* Buttons */
+.button-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn-custom {
+  flex: 1;
+  padding: 7px 0;
+  background: #157347;
+  color: white;
+  text-align: center;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  font-weight: 600;
+}
+
+.btn-custom:hover {
+  background: #0f5132;
+  color: white;
+}
+
+</style>
+
+<script>
+function previewImage(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function () {
+    document.getElementById('profile-img').src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+
+{% endblock %}
+

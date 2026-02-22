@@ -1,0 +1,82 @@
+{% extends "base1.html" %}
+{% block title %}Product Details{% endblock %}
+
+{% block content %}
+
+<div class="product-card-small">
+    <h2>{{ product.name }}</h2>
+
+    <img src="/static/uploads/product_images/{{ product.image }}" alt="{{ product.name }}">
+
+    <p><strong>Description:</strong> {{ product.description }}</p>
+    <p><strong>Category:</strong> {{ product.category }}</p>
+    <p><strong>Price:</strong> ₹{{ product.price }}</p>
+
+    <div class="btn-group">
+        <a href="/user/products" class="btn back-btn">Back</a>
+        <a href="/user/add-to-cart/{{ product.product_id }}" class="btn cart-btn">Add to Cart</a>
+
+        <a href="/user/cart" class="btn go-cart-btn">Go to Cart</a>
+    </div>
+</div>
+
+<style>
+/* Smaller card */
+.product-card-small {
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 10px;
+    background: #f0f9ff;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px slateblue;
+    text-align: center;
+}
+
+/* Image size reduced */
+.product-card-small img {
+    width: 160px;
+    height: auto;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+/* Buttons container */
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Common button style */
+.btn {
+    display: block;
+    padding: 10px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Button colors */
+.back-btn {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.cart-btn {
+    background: #16a34a;
+    color: white;
+}
+
+.go-cart-btn {
+    background: #2563eb;
+    color: white;
+}
+
+/* Hover effects */
+.back-btn:hover { background: #d1d5db; }
+.cart-btn:hover { background: #15803d; }
+.go-cart-btn:hover { background: #1d4ed8; }
+</style>
+
+{% endblock %}

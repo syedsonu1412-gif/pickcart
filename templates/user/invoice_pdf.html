@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Invoice #{{ order.order_id }}</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #ecfdf5;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+        background: #047857;
+        color: white;
+        padding: 10px 15px; /* smaller padding */
+        text-align: center;
+        font-size: 20px;
+    }
+
+    /* Invoice container */
+    .invoice-box {
+        background: white;
+        width: 75%; /* smaller width for PDF */
+        margin: 20px auto;
+        padding: 15px; /* reduced padding */
+        border-radius: 8px;
+        font-size: 14px; /* smaller font overall */
+    }
+
+    .header {
+        border-bottom: 2px solid #10b981;
+        padding-bottom: 5px;
+        margin-bottom: 10px;
+    }
+
+    .header h2 {
+        margin: 0;
+        font-size: 22px; /* smaller heading */
+        color: #047857;
+    }
+
+    .header p {
+        margin: 2px 0;
+    }
+
+    h3 {
+        color: #047857;
+        margin-bottom: 3px;
+        font-size: 16px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 5px;
+        page-break-inside: avoid; /* prevent splitting */
+    }
+
+    th {
+        background: #10b981;
+        color: white;
+        padding: 6px; /* smaller padding */
+        text-align: left;
+        font-size: 14px;
+    }
+
+    td {
+        border: 1px solid #a7f3d0;
+        padding: 6px; /* smaller padding */
+        font-size: 14px;
+    }
+
+    .total {
+        text-align: right;
+        font-size: 16px;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    .footer {
+        background: #064e3b;
+        color: white;
+        text-align: center;
+        padding: 8px;
+        margin-top: 15px;
+        font-size: 12px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">SMARRTCART INVOICE</div>
+
+<div class="invoice-box">
+
+    <!-- Header -->
+    <div class="header">
+        <h2>Invoice</h2>
+        <p><strong>Order ID:</strong> {{ order.order_id }}</p>
+        <p><strong>Date:</strong> 
+            {% if order.created_at %}
+                {{ order.created_at.strftime('%d-%m-%Y %H:%M') }}
+            {% else %}
+                N/A
+            {% endif %}
+        </p>
+        <p><strong>Payment Status:</strong> {{ order.payment_status or 'N/A' }}</p>
+    </div>
+
+    <!-- Customer -->
+    <h3>Customer Details</h3>
+    <p><strong>User ID:</strong> {{ order.user_id }}</p>
+
+    <!-- Delivery Address -->
+    <h3>Delivery Address</h3>
+    <p>{{ address }}</p>
+
+    <!-- Items -->
+    <h3>Items</h3>
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price (₹)</th>
+            <th>Subtotal (₹)</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.product_name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ "%.2f"|format(item.price) }}</td>
+            <td>{{ "%.2f"|format(item.price * item.quantity) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- Total -->
+    <div class="total">
+        Grand Total: ₹{{ "%.2f"|format(order.amount) }}
+    </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    Thank you for shopping with SmarrtCart!<br>
+    © 2026 SMARRTCART · Designed by SonuSyed. All Rights Reserved
+</div>
+
+</body>
+</html>
+
+

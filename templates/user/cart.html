@@ -1,0 +1,280 @@
+{% extends "base1.html" %}
+{% block title %}Your Cart{% endblock %}
+
+{% block content %}
+
+<h2 class="cart-title">MY CART 🛒</h2>
+
+{% if not cart %}
+<div class="card empty-cart">
+    <p>YOUR CART IS EMPTY</p>
+    <a href="/user/products" class="btn">Shop Now</a>
+</div>
+
+{% else %}
+
+<!-- CART TABLE -->
+<div class="card cart-card">
+<table class="cart-table">
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for pid, item in cart.items() %}
+        <tr>
+            <td>
+                <img src="{{ url_for('static', filename='uploads/product_images/' + item.image) }}" class="cart-img">
+            </td>
+            <td>{{ item.name }}</td>
+            <td>₹{{ item.price }}</td>
+            <td class="qty">
+    <a href="{{ url_for('decrease_quantity', pid=pid) }}" class="qty-btn">−</a>
+    {{ item.quantity }}
+    <a href="{{ url_for('increase_quantity', pid=pid) }}" class="qty-btn">+</a>
+</td>
+<td>₹{{ item.price * item.quantity }}</td>
+<td>
+    <a href="{{ url_for('remove_from_cart', pid=pid) }}" class="remove-btn">Remove</a>
+</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<!-- GRAND TOTAL -->
+<div class="card cart-summary">
+    <h3>Grand Total: ₹{{ grand_total }}</h3>
+</div>
+
+<!-- DELIVERY ADDRESS -->
+<div class="card address-card" id="address-section">
+    <h3>Delivery Address</h3>
+
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="text" id="phone" placeholder="Phone Number">
+   <textarea id="address"
+          placeholder="Full Address"
+          style="font-size:16px; padding:12px; line-height:1.5; min-height:100px;">
+</textarea>
+
+
+    <div class="address-row">
+    <input type="text" id="city" placeholder="City"
+           style="width:580px; height:50px; font-size:16px; padding:10px 14px; border-radius:8px;">
+    
+    <input type="text" id="state" placeholder="State"
+           style="width:580px; height:50px; font-size:16px; padding:10px 14px; border-radius:8px;">
+</div>
+
+<div class="address-row">
+    <input type="text" id="country" placeholder="Country"
+           style="width:580px; height:50px; font-size:16px; padding:10px 14px; border-radius:8px;">
+    
+    <input type="text" id="pincode" placeholder="Pincode"
+           style="width:580px; height:50px; font-size:16px; padding:10px 14px; border-radius:8px;">
+</div>
+
+
+    <button type="button" id="add-address-btn">Save Delivery Address</button>
+</div>
+
+<!-- PAY NOW (HIDDEN INITIALLY) -->
+<div class="card pay-card" id="pay-section" style="display:none;">
+    <a href="/user/pay" class="pay-btn">Pay Now</a>
+</div>
+
+{% endif %}
+
+<!-- ================= STYLES ================= -->
+<style>
+.cart-title { text-align:center; margin-bottom:40px; }
+
+.empty-cart { max-width:400px; text-align:center; margin:auto; }
+
+.cart-card {
+    max-width:1200px;
+    margin:auto;
+    background:#e6f4ff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+.cart-table { width:100%; border-collapse:collapse; }
+
+.cart-table th {
+    background:#e5e7eb;
+    padding:14px;
+    text-align:center;
+}
+
+.cart-table td {
+    padding:14px;
+    text-align:center;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.cart-img {
+    width:70px;
+    height:80px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.qty {
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+
+.qty-btn {
+    padding:8px 10px;
+    background:green;
+    border-radius:5px;
+    color:#fff;
+    text-decoration:none;
+}
+
+.remove-btn {
+    padding:6px 14px;
+    background:#ef4444;
+    color:#fff;
+    border-radius:6px;
+    text-decoration:none;
+}
+
+/* SUMMARY */
+.cart-summary {
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+    border-radius:12px;
+    background:#fff;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* ADDRESS */
+.address-card {
+    max-width:1200px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:12px;
+    background:#e6f4ff;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.address-card input,
+.address-card textarea {
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+.address-row {
+    display:flex;
+    gap:10px;
+}
+
+#add-address-btn {
+    padding:12px;
+    background:#374151;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* PAY */
+.pay-card {
+    max-width:1200px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:12px;
+    background:#fff;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+.pay-btn {
+    display:block;
+    width:100%;
+    padding:14px;
+    background:green;
+    color:#fff;
+    text-align:center;
+    border-radius:12px;
+    font-size:18px;
+    text-decoration:none;
+}
+</style>
+
+<!-- ================= JS ================= -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const btn = document.getElementById("add-address-btn");
+
+    if (!btn) {
+        console.log("Add Address button not found");
+        return;
+    }
+
+    btn.addEventListener("click", function () {
+
+        let name = document.getElementById("name").value.trim();
+        let phone = document.getElementById("phone").value.trim();
+        let address = document.getElementById("address").value.trim();
+        let city = document.getElementById("city").value.trim();
+        let state = document.getElementById("state").value.trim();
+        let country = document.getElementById("country").value.trim();
+        let pincode = document.getElementById("pincode").value.trim();
+
+        if (!name || !phone || !address || !city || !state || !country || !pincode) {
+            alert("Please fill all delivery address fields");
+            return;
+        }
+
+        let formData = new URLSearchParams();
+        formData.append("name", name);
+        formData.append("phone", phone);
+        formData.append("address", address);
+        formData.append("city", city);
+        formData.append("state", state);
+        formData.append("country", country);
+        formData.append("pincode", pincode);
+
+        fetch("/add-address", {
+            method: "POST",
+            body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+            console.log("Response:", data);
+
+            if (data.success === true) {
+                document.getElementById("address-section").style.display = "none";
+                document.getElementById("pay-section").style.display = "block";
+            } else {
+                alert(data.message || "Address not saved");
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            alert("Server error");
+        });
+    });
+});
+</script>
+
+
+{% endblock %}

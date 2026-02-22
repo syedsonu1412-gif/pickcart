@@ -1,0 +1,46 @@
+{% extends "base1.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="card dashboard-card">
+    <center>
+        <h2>Welcome, {{ user_name }} 👋</h2>
+        <br>
+        <a href="/user/cart">
+            Cart ({{ session.get('cart', {})|length }})
+        </a>
+    </center>
+
+    <br>
+    <a href="/user/products" class="btn">Browse Products</a>
+</div>
+
+<!-- CSS for dashboard card -->
+<style>
+.dashboard-card {
+    width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: #e6f4ff;   /* Light blue inside card */
+    border-radius: 15px;          /* Curved edges */
+    box-shadow: 0 10px 25px rgba(0, 76, 255, 0.35); /* Shadow around card */
+    text-align: center;
+}
+
+.dashboard-card a.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-top: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.dashboard-card a {
+    text-decoration: none;
+    color: #000;
+    font-weight: bold;
+}
+</style>
+
+{% endblock %}
