@@ -6,17 +6,17 @@ import bcrypt
 import razorpay
 from datetime import datetime, timedelta
 from werkzeug.utils import secure_filename
-from flask import Flask, make_response, render_template, request, redirect, session, flash, url_for,jsonify
+from flask import Flask, make_response, render_template, request, redirect, session, flash, url_for, jsonify
 from flask_mail import Mail, Message
 from itsdangerous import URLSafeTimedSerializer
-from config import RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET
 
-import config
+from config import RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, MAIL_USERNAME, MAIL_PASSWORD, SECRET_KEY
+
 from utils.pdf_generator import generate_pdf_bytes
 
 # ================= FLASK APP =================
 app = Flask(__name__)
-app.secret_key = config.SECRET_KEY
+app.secret_key = SECRET_KEY
 
 # ================= UPLOAD FOLDERS =================
 app.config['ADMIN_UPLOAD_FOLDER'] = os.path.join('static', 'uploads', 'admin_profiles')
@@ -28,93 +28,86 @@ os.makedirs(app.config['USER_UPLOAD_FOLDER'], exist_ok=True)
 os.makedirs(app.config['PRODUCT_UPLOAD_FOLDER'], exist_ok=True)
 
 # ================= RAZORPAY CONFIG =================
-# razorpay_client = razorpay.Client(
-#     auth=(config.RAZORPAY_KEY_ID, config.RAZORPAY_KEY_SECRET)
-# )
-# from config import RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET
-
-# # Strip keys first to remove any accidental spaces
-# RAZORPAY_KEY_ID = RAZORPAY_KEY_ID.strip()
-# RAZORPAY_KEY_SECRET = RAZORPAY_KEY_SECRET.strip()
-
-# # Print for verification
-# print("RAZORPAY_KEY_ID:", repr(RAZORPAY_KEY_ID))
-# print("RAZORPAY_KEY_SECRET:", repr(RAZORPAY_KEY_SECRET))
-
-# # Create Razorpay client with cleaned keys
-# razorpay_client = razorpay.Client(auth=(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET))
-RAZORPAY_KEY_ID = "rzp_test_SFhJJ2ItrYEUkJ"
-RAZORPAY_KEY_SECRET = "d4UJdprqs95hc65Ov47EREyN"
-
-razorpay_client = razorpay.Client(
-    auth=(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET)
-)
-
+RAZORPAY_KEY_ID = "rzp_test_SFhJJ2ItrYEUkJ" 
+RAZORPAY_KEY_SECRET = "d4UJdprqs95hc65Ov47EREyN" 
+razorpay_client = razorpay.Client( auth=(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET) )
 # ================= MAIL CONFIG =================
 app.config.update(
     MAIL_SERVER="smtp.gmail.com",
     MAIL_PORT=587,
     MAIL_USE_TLS=True,
     MAIL_USE_SSL=False,
-    MAIL_USERNAME=config.MAIL_USERNAME,
-    MAIL_PASSWORD=config.MAIL_PASSWORD,
-    MAIL_DEFAULT_SENDER=config.MAIL_USERNAME
+    MAIL_USERNAME=MAIL_USERNAME,
+    MAIL_PASSWORD=MAIL_PASSWORD,
+    MAIL_DEFAULT_SENDER=MAIL_USERNAME
 )
-
 mail = Mail(app)
 serializer = URLSafeTimedSerializer(app.secret_key)
-app.secret_key = "abc123"
 
 # ================= DATABASE =================
-DB_PATH = "pickcart.db"
+DB_FILE = "pickcart.db"
 
 def get_db_connection():
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_FILE)
     conn.row_factory = sqlite3.Row
     return conn
 
 # ================= INIT DATABASE =================
+import sqlite3
+
+DB_FILE = "pickcart.db"  # single variable for your database
+
+def get_db_connection():
+    conn = sqlite3.connect(DB_FILE)
+    conn.row_factory = sqlite3.Row
+    return conn
+
 def init_db():
     conn = get_db_connection()
     cursor = conn.cursor()
 
-    # Admin Table
+    # USERS table
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS admin (
-            admin_id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            email TEXT UNIQUE NOT NULL,
-            password BLOB NOT NULL,
-            profile_image TEXT DEFAULT 'default.png',
-            reset_token TEXT,
-            reset_token_expiry TEXT
-        )
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL UNIQUE,
+        password BLOB NOT NULL
+    )
     """)
 
-    # Products Table
+    # ADMIN table
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS products (
-            product_id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            description TEXT,
-            price REAL NOT NULL,
-            image TEXT,
-            category TEXT,
-            stock INTEGER DEFAULT 0
-        )
+    CREATE TABLE IF NOT EXISTS admin (
+        admin_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        email TEXT UNIQUE NOT NULL,
+        password BLOB NOT NULL,
+        profile_image TEXT DEFAULT 'default.png',
+        reset_token TEXT,
+        reset_token_expiry TEXT
+    )
+    """)
+
+    # PRODUCTS table
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS products (
+        product_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        description TEXT,
+        price REAL NOT NULL,
+        image TEXT,
+        category TEXT,
+        stock INTEGER DEFAULT 0
+    )
     """)
 
     conn.commit()
     conn.close()
+    print("Database initialized with users, admin, products tables.")
 
+# Run this once at the top of your app
 init_db()
-
-# ================= HOME =================
-@app.route("/")
-def home():
-    return redirect(url_for("user_login"))
-
-
 # =========================================================
 # ================= ADMIN SIGNUP WITH OTP =================
 # =========================================================
@@ -557,11 +550,17 @@ def admin_profile():
 
     conn.close()
     return render_template("admin/admin_profile.html", admin=admin)
+# ================= HOME =================
+@app.route("/")
+def home():
+    # Automatically redirect to the login page
+    return redirect(url_for("user_login"))
 
 
 # ================================
 # ROUTE: USER REGISTRATION
 # ================================
+
 @app.route('/user-register', methods=['GET', 'POST'])
 def user_register():
     if request.method == 'GET':
@@ -574,26 +573,31 @@ def user_register():
     conn = get_db_connection()
     cursor = conn.cursor()
 
-    cursor.execute("SELECT user_id FROM users WHERE email=?", (email,))
-    if cursor.fetchone():
-        conn.close()
+    # Check if user already exists
+    cursor.execute("SELECT * FROM users WHERE email=?", (email,))
+    existing_user = cursor.fetchone()
+
+    if existing_user:
         flash("Email already registered! Please login.", "danger")
-        return redirect('/user-register')
+        cursor.close()
+        conn.close()
+        return redirect('/user-login')  # Redirect to login
 
-    hashed_password = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
+    # Hash password for SQLite
+    hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt())
 
+    # Insert new user
     cursor.execute(
         "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
         (name, email, hashed_password)
     )
-
     conn.commit()
+
+    cursor.close()
     conn.close()
 
     flash("Registration successful! Please login.", "success")
     return redirect('/user-login')
-
-
 # =================================================================
 # ROUTE: USER LOGIN
 # =================================================================
@@ -627,7 +631,6 @@ def user_login():
 
     flash("Login successful!", "success")
     return redirect('/user/products')
-
 
 # =================================================================
 # ROUTE: USER DASHBOARD
@@ -823,7 +826,14 @@ def remove_from_cart(pid):
         flash("Item removed!", "success")
     session['cart'] = cart
     return redirect('/user/cart')
-
+# =========================
+# USER LOGOUT
+# =========================
+@app.route('/user-logout')
+def user_logout():
+    session.clear()
+    flash("Logged out successfully!", "success")
+    return redirect(url_for('user_login'))
 
 
 @app.route('/user/pay')
