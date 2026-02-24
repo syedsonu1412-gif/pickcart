@@ -15,38 +15,40 @@
 
 <!-- CART TABLE -->
 <div class="card cart-card">
-<table class="cart-table">
-    <thead>
-        <tr>
-            <th>Image</th>
-            <th>Product</th>
-            <th>Price</th>
-            <th>Qty</th>
-            <th>Total</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-    <tbody>
-    {% for pid, item in cart.items() %}
-        <tr>
-            <td>
-                <img src="{{ url_for('static', filename='uploads/product_images/' + item.image) }}" class="cart-img">
-            </td>
-            <td>{{ item.name }}</td>
-            <td>₹{{ item.price }}</td>
-            <td class="qty">
-    <a href="{{ url_for('decrease_quantity', pid=pid) }}" class="qty-btn">−</a>
-    {{ item.quantity }}
-    <a href="{{ url_for('increase_quantity', pid=pid) }}" class="qty-btn">+</a>
-</td>
-<td>₹{{ item.price * item.quantity }}</td>
-<td>
-    <a href="{{ url_for('remove_from_cart', pid=pid) }}" class="remove-btn">Remove</a>
-</td>
-        </tr>
-    {% endfor %}
-    </tbody>
-</table>
+    <div class="table-responsive">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for pid, item in cart.items() %}
+                <tr>
+                    <td data-label="Image">
+                        <img src="{{ url_for('static', filename='uploads/product_images/' + item.image) }}" class="cart-img">
+                    </td>
+                    <td data-label="Product">{{ item.name }}</td>
+                    <td data-label="Price">₹{{ item.price }}</td>
+                    <td data-label="Qty" class="qty">
+                        <a href="{{ url_for('decrease_quantity', pid=pid) }}" class="qty-btn">−</a>
+                        {{ item.quantity }}
+                        <a href="{{ url_for('increase_quantity', pid=pid) }}" class="qty-btn">+</a>
+                    </td>
+                    <td data-label="Total">₹{{ item.price * item.quantity }}</td>
+                    <td data-label="Action">
+                        <a href="{{ url_for('remove_from_cart', pid=pid) }}" class="remove-btn">Remove</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 
 <!-- GRAND TOTAL -->
@@ -60,33 +62,22 @@
 
     <input type="text" id="name" placeholder="Full Name">
     <input type="text" id="phone" placeholder="Phone Number">
-   <textarea id="address"
-          placeholder="Full Address"
-          style="font-size:16px; padding:12px; line-height:1.5; min-height:100px;">
-</textarea>
-
+    <textarea id="address" placeholder="Full Address"></textarea>
 
     <div class="address-row">
-    <input type="text" id="city" placeholder="City"
-           style="width:580px; height:50px; font-size:16px; padding:10px 14px; border-radius:8px;">
-    
-    <input type="text" id="state" placeholder="State"
-           style="width:580px; height:50px; font-size:16px; padding:10px 14px; border-radius:8px;">
-</div>
+        <input type="text" id="city" placeholder="City">
+        <input type="text" id="state" placeholder="State">
+    </div>
 
-<div class="address-row">
-    <input type="text" id="country" placeholder="Country"
-           style="width:580px; height:50px; font-size:16px; padding:10px 14px; border-radius:8px;">
-    
-    <input type="text" id="pincode" placeholder="Pincode"
-           style="width:580px; height:50px; font-size:16px; padding:10px 14px; border-radius:8px;">
-</div>
-
+    <div class="address-row">
+        <input type="text" id="country" placeholder="Country">
+        <input type="text" id="pincode" placeholder="Pincode">
+    </div>
 
     <button type="button" id="add-address-btn">Save Delivery Address</button>
 </div>
 
-<!-- PAY NOW (HIDDEN INITIALLY) -->
+<!-- PAY NOW -->
 <div class="card pay-card" id="pay-section" style="display:none;">
     <a href="/user/pay" class="pay-btn">Pay Now</a>
 </div>
@@ -105,22 +96,23 @@
     background:#e6f4ff;
     padding:20px;
     border-radius:12px;
-    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+.table-responsive {
+    width:100%;
+    overflow-x:auto;
 }
 
 .cart-table { width:100%; border-collapse:collapse; }
 
-.cart-table th {
-    background:#e5e7eb;
-    padding:14px;
-    text-align:center;
-}
-
+.cart-table th,
 .cart-table td {
     padding:14px;
     text-align:center;
     border-bottom:1px solid #e5e7eb;
 }
+
+.cart-table th { background:#e5e7eb; }
 
 .cart-img {
     width:70px;
@@ -138,8 +130,8 @@
 .qty-btn {
     padding:8px 10px;
     background:green;
-    border-radius:5px;
     color:#fff;
+    border-radius:5px;
     text-decoration:none;
 }
 
@@ -158,7 +150,6 @@
     padding:20px;
     border-radius:12px;
     background:#fff;
-    box-shadow:0 6px 18px rgba(0,0,0,0.08);
 }
 
 /* ADDRESS */
@@ -168,22 +159,27 @@
     padding:20px;
     border-radius:12px;
     background:#e6f4ff;
-    box-shadow:0 6px 18px rgba(0,0,0,0.08);
     display:flex;
     flex-direction:column;
-    gap:10px;
+    gap:12px;
 }
 
 .address-card input,
 .address-card textarea {
-    padding:10px;
+    padding:12px;
     border-radius:8px;
     border:1px solid #ccc;
+    font-size:16px;
 }
 
 .address-row {
     display:flex;
-    gap:10px;
+    gap:12px;
+}
+
+.address-row input {
+    flex:1;
+    height:50px;
 }
 
 #add-address-btn {
@@ -202,7 +198,6 @@
     padding:20px;
     border-radius:12px;
     background:#fff;
-    box-shadow:0 6px 18px rgba(0,0,0,0.08);
 }
 
 .pay-btn {
@@ -216,65 +211,79 @@
     font-size:18px;
     text-decoration:none;
 }
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+    .cart-table thead { display:none; }
+
+    .cart-table,
+    .cart-table tbody,
+    .cart-table tr,
+    .cart-table td {
+        display:block;
+        width:100%;
+    }
+
+    .cart-table tr {
+        background:#f0f9ff;
+        margin-bottom:15px;
+        padding:12px;
+        border-radius:12px;
+    }
+
+    .cart-table td {
+        display:flex;
+        justify-content:space-between;
+        border:none;
+    }
+
+    .cart-table td::before {
+        content: attr(data-label);
+        font-weight:600;
+        color:#065f46;
+    }
+
+    .address-row {
+        flex-direction:column;
+    }
+}
 </style>
 
 <!-- ================= JS ================= -->
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+document.getElementById("add-address-btn")?.addEventListener("click", function () {
 
-    const btn = document.getElementById("add-address-btn");
-
-    if (!btn) {
-        console.log("Add Address button not found");
-        return;
-    }
-
-    btn.addEventListener("click", function () {
-
-        let name = document.getElementById("name").value.trim();
-        let phone = document.getElementById("phone").value.trim();
-        let address = document.getElementById("address").value.trim();
-        let city = document.getElementById("city").value.trim();
-        let state = document.getElementById("state").value.trim();
-        let country = document.getElementById("country").value.trim();
-        let pincode = document.getElementById("pincode").value.trim();
-
-        if (!name || !phone || !address || !city || !state || !country || !pincode) {
+    let fields = ["name","phone","address","city","state","country","pincode"];
+    for (let id of fields) {
+        if (!document.getElementById(id).value.trim()) {
             alert("Please fill all delivery address fields");
             return;
         }
+    }
 
-        let formData = new URLSearchParams();
-        formData.append("name", name);
-        formData.append("phone", phone);
-        formData.append("address", address);
-        formData.append("city", city);
-        formData.append("state", state);
-        formData.append("country", country);
-        formData.append("pincode", pincode);
-
-        fetch("/add-address", {
-            method: "POST",
-            body: formData
+    fetch("/add-address", {
+        method: "POST",
+        body: new URLSearchParams({
+            name: name.value,
+            phone: phone.value,
+            address: address.value,
+            city: city.value,
+            state: state.value,
+            country: country.value,
+            pincode: pincode.value
         })
-        .then(res => res.json())
-        .then(data => {
-            console.log("Response:", data);
-
-            if (data.success === true) {
-                document.getElementById("address-section").style.display = "none";
-                document.getElementById("pay-section").style.display = "block";
-            } else {
-                alert(data.message || "Address not saved");
-            }
-        })
-        .catch(err => {
-            console.error(err);
-            alert("Server error");
-        });
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            document.getElementById("address-section").style.display = "none";
+            document.getElementById("pay-section").style.display = "block";
+        } else {
+            alert(data.message || "Address not saved");
+        }
     });
 });
 </script>
-
 
 {% endblock %}

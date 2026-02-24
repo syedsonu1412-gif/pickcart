@@ -8,236 +8,298 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: beige;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-        }
+body {
+    font-family: 'Poppins', sans-serif;
+    background: beige;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
 
-        /* ===== NAVBAR ===== */
-        .navbar {
-            background: darkgreen;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: relative;
-            width: 100%;
-            left: 0;
-            top: 0;
-            z-index: 1000;
-        }
+/* ===== NAVBAR ===== */
+.navbar {
+    background: darkgreen;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    height: 65px;
+    transition: box-shadow 0.3s ease;
+}
 
-        .logo {
-            color: white;
-            font-size: 20px;
-            font-weight: 600;
-        }
+.navbar.scrolled {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
 
-        /* NAV LINKS (DESKTOP) */
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
+.logo {
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+}
 
-        .nav-links a {
-            color: #e5e7eb;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-        }
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
 
-        .nav-links a:hover {
-            color: #38bdf8;
-        }
+.nav-links a {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
 
-        /* Profile */
-        .profile-circle {
-            width: 42px;
-            height: 42px;
-            min-width: 42px;
-            min-height: 42px;
-            border-radius: 50%;
-            object-fit: cover;
-            display: block;
-            flex-shrink: 0;
-            border: 2px solid white;
-            margin-left: 10px;
-            transition: 0.3s;
-        }
+.nav-links a:hover {
+    color: #38bdf8;
+}
 
-        .profile-circle:hover {
-            transform: scale(1.08);
-        }
+.profile-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
 
-        .card {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 14px;
-            box-shadow: 0 10px 25px rgba(0, 76, 255, 0.35);
-            max-width: 450px;
-            width: 100%;
-            margin: 40px auto;
-            text-align: center;
-        }
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #047857;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+    margin-top: 10px;
+    text-align: center;
+}
 
-        /* ===== BUTTONS ===== */
-        .btn {
-            display: inline-block;
-            padding: 10px 22px;
-            background: #047857;
-            color: white;
-            border-radius: 8px;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            font-size: 14px;
-            transition: 0.3s;
-        }
+.btn:hover {
+    background: #065f46;
+}
 
-        .btn:hover {
-            background: #065f46;
-        }
+/* ===== MAIN CONTAINER FIXED ===== */
+.container {
+    flex: 1;
+    padding: 95px 20px 40px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
 
-        /* Logout */
-        .logout-btn {
-            background: white;
-            color: red !important;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 13px;
-        }
+/* Center small form pages only */
+.container .card:only-child {
+    max-width: 420px;
+    margin: auto;
+}
 
-        /* ===== CONTAINER ===== */
-        .container {
-            flex: 1;
-            padding: 40px 20px;
-        }
+/* ===== CARD ===== */
+.card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    animation: fadeIn 0.4s ease-in-out;
+}
 
-        /* ===== FOOTER ===== */
-        .footer {
-            background: darkgreen;
-            color: #e5e7eb;
-            text-align: center;
-            padding: 15px 10px;
-            font-size: 13px;
-        }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
+/* ===== CART SECTION ===== */
+.cart-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;
+    width: 100%;
+}
 
-        /* ===== HAMBURGER ===== */
-        .hamburger {
-            font-size: 26px;
-            color: white;
-            cursor: pointer;
-            display: none;
-        }
+.cart-items,
+.delivery-section {
+    flex: 1;
+    min-width: 320px;
+}
 
-        /* ===== MOBILE ===== */
-        @media (max-width: 768px) {
+.grand-total {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    min-width: 240px;
+    height: fit-content;
+}
 
-            .hamburger {
-                display: block;
-            }
+/* Responsive Images */
+img {
+    max-width: 100%;
+    height: auto;
+}
 
-            /* hide menu by default */
-            .nav-links {
-                position: absolute;
-                top: 65px;
-                left: 0;
-                width: 100%;
-                background: darkgreen;
-                flex-direction: column;
-                align-items: center;
-                display: none;
-                padding: 20px 0;
-            }
+/* ===== FOOTER ===== */
+.footer {
+    background: darkgreen;
+    color: #e5e7eb;
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+    margin-top: auto;
+}
 
-            /* show menu */
-            .nav-links.active {
-                display: flex;
-            }
+/* ===== MOBILE MENU ===== */
+.hamburger {
+    font-size: 26px;
+    color: white;
+    cursor: pointer;
+    display: none;
+}
 
-            .nav-links a {
-                padding: 12px 0;
-                width: 100%;
-                text-align: center;
-                font-size: 18px;
-            }
+.overlay {
+    position: fixed;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 65px);
+    background: rgba(0,0,0,0.4);
+    display: none;
+    z-index: 998;
+}
 
-            .profile-circle {
-                margin: 15px 0;
-            }
-        }
+.overlay.active {
+    display: block;
+}
 
-        .container {
-            flex: 1;
-            padding: 40px 20px;
-        }
+@media (max-width: 768px) {
 
-        .footer {
-            background: darkgreen;
-            color: #e5e7eb;
-            text-align: center;
-            padding: 15px;
-            font-size: 13px;
-        }
-    </style>
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 65px;
+        right: -100%;
+        width: 80%;
+        height: calc(100vh - 65px);
+        background: darkgreen;
+        flex-direction: column;
+        padding-top: 40px;
+        gap: 25px;
+        transition: right 0.3s ease-in-out;
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .container {
+        padding: 100px 15px 30px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .cart-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .grand-total {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 16px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="navbar">
-        <div class="logo">🛒 SMARRTCart</div>
+<div class="navbar">
+    <div class="logo">🛒 SMARRTCart</div>
 
-        <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
 
-        <div class="nav-links" id="mobileMenu">
-            {% if request.path == '/user-login' or request.path == '/user-register' %}
-            <a href="/user-login">Login</a>
-            <a href="/user-register">Register</a>
+    <div class="nav-links" id="mobileMenu">
+        {% if request.path == '/user-login' or request.path == '/user-register' %}
+            <a href="/user-login" class="btn">Login</a>
+            <a href="/user-register" class="btn">Register</a>
 
-            {% elif session.get('user_id') %}
+        {% elif session.get('user_id') %}
             <a href="/user/products">Products</a>
             <a href="/user/cart">My Cart</a>
             <a href="/user/my-orders">My Orders</a>
             <a href="/user/profile">
                 <img src="{{ url_for('static', filename='uploads/user_profiles/' + session.get('user_profile_image', 'default.png')) }}"
-                    class="profile-circle">
+                     class="profile-circle">
             </a>
             <a href="/user-logout">Logout</a>
 
-            {% else %}
-            <a href="/user-login">Login</a>
-            <a href="/user-register">Register</a>
-            {% endif %}
-        </div>
+        {% else %}
+            <a href="/user-login" class="btn">Login</a>
+            <a href="/user-register" class="btn">Register</a>
+        {% endif %}
     </div>
+</div>
 
-    <div class="container">
-        {% block content %}{% endblock %}
-    </div>
+<div class="overlay" id="menuOverlay" onclick="closeMenu()"></div>
 
-    <div class="footer">
-        © 2026 SMARRTCart · DESIGNED BY SONUSYED. All Rights Reserved
-    </div>
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
 
-    <script>
-        function toggleMenu() {
-            document.getElementById("mobileMenu").classList.toggle("active");
-        }
-    </script>
+<div class="footer">
+    © 2026 SMARRTCart · DESIGNED BY SONUSYED. All Rights Reserved
+</div>
+
+<script>
+function toggleMenu() {
+    document.getElementById("mobileMenu").classList.toggle("active");
+    document.getElementById("menuOverlay").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("mobileMenu").classList.remove("active");
+    document.getElementById("menuOverlay").classList.remove("active");
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+});
+
+window.addEventListener("scroll", function() {
+    document.querySelector(".navbar")
+        .classList.toggle("scrolled", window.scrollY > 10);
+});
+</script>
 
 </body>
-
 </html>
